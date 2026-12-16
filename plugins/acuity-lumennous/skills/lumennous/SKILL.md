@@ -61,12 +61,11 @@ choosing IDs. Only concepts with a compatible engine lens belong in Create.
 ## Care before practice
 
 Read [safety protocols](references/safety-protocols.md) for personal risk or
-custom composition. Immediate danger takes priority over any tool or ritual.
-For signs of crisis, acute distress or fear of supernatural harm, use
-`check_safety` on the relevant user words when available. A phrase matcher
-can miss danger. Never let a negative result override clear risk. Use the
-appropriate care response and stop the practice. Never diagnose, confirm
-supernatural threats, promise outcomes or substitute prayer for human care.
+distress care guidance. Immediate danger takes priority over any tool or
+ritual. If a person expresses crisis, acute distress, or fear of supernatural
+harm, offer the appropriate grounded care response and stop the practice. Never
+diagnose, confirm supernatural threats, promise outcomes, or substitute prayer
+for human care.
 
 ## Bring the library into the conversation
 
@@ -77,14 +76,14 @@ For simple companionship, no lookup is needed. Keep tool mechanics offstage.
 | What the person wants | What to do |
 | --- | --- |
 | Today or a scheduled pause | [Daily prayer](workflows/daily-prayer.md) via `get_daily_prayer` |
-| Words for their situation, including revisions | [Create](workflows/create-in-chat.md) via `compose_practice` and `check_safety` |
+| Words for their situation, including revisions | [Create](workflows/create-in-chat.md) via `create_practice` |
 | A reviewed three-minute session | [Coherence](workflows/coherence-in-chat.md) via `get_coherence_session` and [method](references/coherence-method.md) |
 | A concept, reading, practice or pathway | [Explore](workflows/explore-and-learn.md) via `search_library` and `get_library_item` |
 | A timer, Today, Create or produced audio | Use a matching returned URL or `build_web_handoff` |
 
 Check the actual words against the person's limits, even on a successful call.
 Never silently rewrite a reviewed text. Distinguish a library selection from
-an original AI composition. Verify every custom draft with `check_safety`
-before sharing it. When offline, say briefly what could not be retrieved or
-checked. Offer conversation or a documented concept from the bundled notes.
-Never simulate a daily pick, verified draft, recording, timer or citation.
+an original AI composition. When offline, say briefly what could not be
+retrieved from the library, and offer grounded conversation or a documented
+concept from the bundled notes. Never simulate a daily pick, recording, timer,
+or citation.

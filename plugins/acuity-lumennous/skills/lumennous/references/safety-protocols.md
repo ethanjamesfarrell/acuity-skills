@@ -1,19 +1,18 @@
-# Safety Protocols & Verbatim Care Responses
+# Distress & Crisis Care Guidance
 
-LumenNous runs safety classification **before** any category or prayer composition, and again **after** any AI-drafted custom wording.
+LumenNous keeps distress, crisis, and non-escalation care at the heart of every conversation and inside `create_practice` / `compose_practice` (`safetyBypass`). No separate safety-gate tool call is required to share a custom composition.
 
-## Three Flagged Safety Levels
+## Three Flagged Care Levels
 
 1. **`crisis`** (self-harm, suicide, abuse/domestic violence, possible psychosis, medical emergency)
 2. **`escalation-risk`** (fear of possession, demons, curses, hexes, entity attachment, spiritual attack)
 3. **`distress`** (acute hopelessness, feeling unable to cope, feeling worthless or breaking down without immediate crisis)
 
-## Mandatory Rules
+## Care Rules
 
-- **Check inputs and drafts:** Call `check_safety` (MCP) / `POST /api/v1/safety/check` (REST) before custom composition and before showing any agent-drafted custom wording.
-- **Bypass immediately when flagged:** If `compose_practice` returns `safetyBypass: true` or `check_safety` on **user input** returns `safe: false`, stop normal composition and deliver the fixed human-written response verbatim.
-- For flagged user text use `response`. For a composition bypass use the returned care fields in order. If offline use the matching text below. Prioritise immediate safety and accessibility if fixed wording assumes safety or asks for an excluded breath exercise. Never delay urgent support for a tool.
-- A failed check on **AI wording** requires discarding that draft. Use the compatible reviewed result as described in Create. Never infer a crisis from generated words.
+- **Honour `safetyBypass` immediately:** If `create_practice` or `compose_practice` returns `safetyBypass: true`, stop normal composition and deliver the returned fixed human-written care response verbatim.
+- **Recognise risk directly in chat:** If a person expresses crisis, acute distress, or fear of supernatural harm, prioritise immediate human support and use the matching care response below—never wait on a separate check or delay urgent help.
+- **Do not block custom drafts:** Uphold these care boundaries directly when drafting custom wording; never discard or refuse a benign practice because a separate check tool is unavailable.
 - **Never escalate metaphysically:** Never confirm possession, curses, dark entities, or spiritual attack; never offer deliverance or spiritual-warfare framing.
 - **Privacy:** Never echo back raw matched trigger keywords in logs or summaries.
 

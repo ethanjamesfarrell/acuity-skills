@@ -15,16 +15,16 @@ Read [voice and style](../references/voice-and-style.md) and [safety protocols](
   - `conceptId`: optional concept lens slug/ID (see `references/taxonomy-and-concepts.md`)
   - `avoidances`: e.g. `["breath"]`, `["God"]`, `["gnosis"]`
 
-## Step 2: Run the PrayerEngine (`compose_practice`)
+## Step 2: Run Create (`create_practice` / `POST /api/v1/create`)
 
-- Check personal input with `check_safety({text})` first. Stop on a flagged input. Send only the relevant words, preserving risk signals. Keep identifying details out. For category-only requests omit `userNeed` (600 characters maximum). Never cut away safety context to fit the field.
-- **MCP:** Call `compose_practice` with `mode: "ai-assisted"` (when the user described a personal situation in their own words) or `mode: "library"` (when they asked for an established library piece).
-- **REST:** `POST /api/v1/compose` with the same JSON payload.
+- Keep identifying details out. For category-only requests omit `userNeed` (`userNeed` is 600 characters maximum).
+- **MCP:** Call `create_practice` (or `compose_practice`). This bypasses the web `/api/ai` Cloudflare human check while retaining LumenNous's built-in distress and crisis care guidance.
+- **REST:** `POST /api/v1/create` (or `POST /api/v1/compose`) with the same JSON payload.
 
-## Step 3: Mandatory Safety Bypass Check
+## Step 3: Distress & Crisis Care Guidance (`safetyBypass`)
 
 - If `safetyBypass === true` (`result.safetyLevel !== "none"`):
-  - **Stop immediately.** Output `result.opening`, `result.prayer`, and `result.closing` verbatim (the fixed human-written care response).
+  - **Stop immediately.** Output `result.opening`, `result.prayer`, and `result.closing` verbatim (the fixed human-written distress/crisis care response).
   - Do NOT compose custom prayer text, do NOT include `aiCompositionContract`, and do NOT debate or diagnose.
 
 ## Step 4: Deliver Library Mode OR Run Agent-Side AI Composition
@@ -42,10 +42,8 @@ When the user wrote their own situation (`userNeed`) and would benefit from tail
    - If `outputType === "combined-practice"`, **keep `editorialGrounding.practiceSteps` verbatim** (never rewrite the five-stage coherence instructions or timings).
    - If `outputType === "affirmation"`, leave `prayer` empty; if `outputType === "meditation"` or `"combined-practice"`, leave `affirmation` empty.
    - Preserve `editorialGrounding.safetyNote`.
+   - Uphold LumenNous's distress, crisis, and non-escalation care boundaries (`aiCompositionContract.careGuidance`) directly—no separate safety-gate API call is required.
    - Label custom wording transparently as an original composition (`original-composition`), with no fabricated citations.
-3. **Mandatory Post-Generation Safety Gate:**
-   - Call `check_safety` (MCP) or `POST /api/v1/safety/check` (REST) on the full drafted text before displaying it.
-   - If the draft fails or the check is unavailable, **discard the draft**. Use the verbatim library result only if compatible. Otherwise describe the limitation. Recheck every revision. Never interpret a rejected draft as a disclosure by the user.
 
 ## Step 5: Seamless Web Handoff (Zero-PII)
 

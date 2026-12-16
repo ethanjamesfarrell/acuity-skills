@@ -20,12 +20,13 @@ Use the corresponding REST routes below if MCP is unavailable.
 
 ### Tools
 1. `get_daily_prayer` (`date?`, `window?`, `category?`, `worldview?`)
-2. `compose_practice` (`userNeed?`, `categoryId?`, `outputType?`, `duration?`, `tone?`, `languagePreference?`, `worldviewProfile?`, `conceptId?`, `avoidances?`, `mode?`)
-3. `get_coherence_session` (`slug?`, `category?`, `breathFree?`)
-4. `search_library` (`type?`, `q?`, `category?`, `worldview?`, `limit?`)
-5. `get_library_item` (`kind`, `slugOrId`)
-6. `check_safety` (`text`)
-7. `build_web_handoff` (`target`, plus structured parameters — never `userNeed`)
+2. `create_practice` (`userNeed?`, `categoryId?`, `outputType?`, `duration?`, `tone?`, `languagePreference?`, `worldviewProfile?`, `conceptId?`, `avoidances?`, `mode?`) — dedicated Turnstile-free Create route for agents/MCP; requires no safety-gate call while preserving distress/crisis care guidance
+3. `compose_practice` (`userNeed?`, `categoryId?`, `outputType?`, `duration?`, `tone?`, `languagePreference?`, `worldviewProfile?`, `conceptId?`, `avoidances?`, `mode?`)
+4. `get_coherence_session` (`slug?`, `category?`, `breathFree?`)
+5. `search_library` (`type?`, `q?`, `category?`, `worldview?`, `limit?`)
+6. `get_library_item` (`kind`, `slugOrId`)
+7. `check_safety` (`text`) — optional phrase classifier
+8. `build_web_handoff` (`target`, plus structured parameters — never `userNeed`)
 
 ### Resources & Prompts
 - Resources: `lumennous://theory/boundaries`, `lumennous://method/coherence`, `lumennous://taxonomy/categories`, `lumennous://taxonomy/concepts`
@@ -36,12 +37,13 @@ Use the corresponding REST routes below if MCP is unavailable.
 | Method & Path | Rate Limit | Purpose |
 | --- | --- | --- |
 | `GET /api/v1/daily` | 60/min | Deterministic daily prayer, affirmation, concept frame, matched MP3 URLs, suggested session |
-| `POST /api/v1/compose` | 30/min | Safety-first PrayerEngine composition + `aiCompositionContract` + `webHandoff` |
+| `POST /api/v1/create` | 30/min | Turnstile-free agent Create endpoint (no safety-gate roundtrip, keeps distress/crisis care guidance + `webHandoff`) |
+| `POST /api/v1/compose` | 30/min | PrayerEngine composition + `aiCompositionContract` + `webHandoff` (keeps distress/crisis care guidance) |
 | `GET /api/v1/sessions` | 60/min | Fixed 5-stage method + all 5 sessions (`?category=&breathFree=true`) |
 | `GET /api/v1/sessions/[slug]` | 60/min | Single coherence session (`?breathFree=true`) |
 | `GET /api/v1/library` | 60/min | Search categories, prayers, affirmations, practices, teachings, concepts, pathways, sessions, prompts |
 | `GET /api/v1/library/[kind]/[slugOrId]` | 60/min | Full item with sources, anchors, audio segments, and web link |
-| `POST /api/v1/safety/check` | 60/min | Conservative safety gate returning `safe`, `level`, `concerns`, and fixed `response` |
+| `POST /api/v1/safety/check` | 60/min | Optional phrase classifier returning `safe`, `level`, `concerns`, and fixed `response` |
 | `GET /api/v1/openapi.json` | 60/min | OpenAPI 3.1 specification |
 
 ## Privacy-Safe Web Handoff Links

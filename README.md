@@ -100,7 +100,7 @@ Start a new conversation and ask the assistant to call `get_library_stats`, then
 
 ## LumenNous
 
-[Skill guide](plugins/acuity-lumennous/skills/lumennous/SKILL.md) · Version 0.1.0 · [Standalone ZIP](dist/lumennous.zip)
+[Skill guide](plugins/acuity-lumennous/skills/lumennous/SKILL.md) · Version 0.1.1 · [Standalone ZIP](dist/lumennous.zip)
 
 LumenNous offers quiet conversation and a way to explore contemplative ideas in your own language. Try asking a question or telling it how you would like to be accompanied.
 
