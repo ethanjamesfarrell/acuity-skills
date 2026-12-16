@@ -1,0 +1,29 @@
+{
+  "name": "acuity-skills",
+  "owner": {
+    "name": "Acuity Institute"
+  },
+  "plugins": [
+    {
+      "name": "acuity-library-librarian",
+      "source": "./plugins/acuity-library-librarian",
+      "description": "Find books, compare translations and study attributed passages in the free Acuity Open Library.",
+      "version": "0.2.1"
+    },
+    {
+      "name": "acuity-lumennous",
+      "source": "./plugins/acuity-lumennous",
+      "description": "Explore LumenNous contemplative teachings, prayer, meditation and Embodied Coherence with a quiet companion.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "acuity-lumenharmony",
+      "source": "./plugins/acuity-lumenharmony",
+      "description": "Find guided meditations, Prayers of Protection and LumenHz recordings, or build a custom meditation MP3 with MedBuilder.",
+      "version": "0.1.0"
+    }
+  ],
+  "metadata": {
+    "description": "Skills and MCP connections for exploring the collections and ideas of Acuity.Institute."
+  }
+}

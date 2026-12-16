@@ -1,0 +1,44 @@
+{
+  "name": "acuity-skills",
+  "interface": {
+    "displayName": "Acuity.Institute Skills"
+  },
+  "plugins": [
+    {
+      "name": "acuity-library-librarian",
+      "source": {
+        "source": "local",
+        "path": "./plugins/acuity-library-librarian"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    },
+    {
+      "name": "acuity-lumennous",
+      "source": {
+        "source": "local",
+        "path": "./plugins/acuity-lumennous"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    },
+    {
+      "name": "acuity-lumenharmony",
+      "source": {
+        "source": "local",
+        "path": "./plugins/acuity-lumenharmony"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    }
+  ]
+}

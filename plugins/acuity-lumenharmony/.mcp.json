@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lumenharmony": {
+      "type": "http",
+      "url": "https://lumenharmony-production.up.railway.app/mcp"
+    }
+  }
+}

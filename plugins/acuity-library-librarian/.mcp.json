@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "acuity-library": {
+      "type": "http",
+      "url": "https://library-mcp.acuity.institute/mcp"
+    }
+  }
+}
