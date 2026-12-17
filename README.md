@@ -33,19 +33,25 @@ Choose a specialist skill for a single collection or Discovery for research acro
 
 ## Get started
 
-Open this local marketplace folder in an AI assistant with file and terminal access. Paste this request to browse the collection and choose a skill.
+The [skills directory](skills/) contains all six standalone skills. Each folder includes its `SKILL.md` and supporting files.
 
-> Show me the Acuity.Institute skills available to install from this folder and explain what each one does. Once I choose one, check whether it’s already installed, set it up for this project and verify that it works. If it uses an MCP server, check the connection too.
-
-To browse from the terminal, run this command in the folder containing this README.
+List the skills from any terminal:
 
 ```sh
-npx skills add . --list
+npx skills add ethanjamesfarrell/acuity-skills --list
 ```
+
+Install a specific skill by name. For example:
+
+```sh
+npx skills add ethanjamesfarrell/acuity-skills --skill myaeon
+```
+
+For a local checkout, use `.` in place of `ethanjamesfarrell/acuity-skills`. For a manual install, copy the complete folder under `skills/` into your assistant’s skills directory. Standalone installs use your assistant’s MCP settings for any service connections. The Codex and Claude Code plugin instructions below cover bundled connections.
 
 ## Library Librarian
 
-[Skill guide](plugins/acuity-library-librarian/skills/library-librarian/SKILL.md) · Version 0.2.1 · [Library MCP setup](https://acuity.institute/library/mcp/)
+[Skill guide](skills/library-librarian/SKILL.md) · Version 0.2.1 · [Library MCP setup](https://acuity.institute/library/mcp/)
 
 The Librarian helps you move from a question to a source you can read for yourself. Try asking about a tradition or a specific text.
 
@@ -102,7 +108,7 @@ Start a new conversation and ask the assistant to call `get_library_stats`, then
 
 ## Acuity Sacred Texts
 
-[Skill guide](plugins/acuity-sacred-texts/skills/acuity-sacred-texts/SKILL.md) · Version 1.0.0 · [Standalone ZIP](dist/sacred-texts.zip)
+[Skill guide](skills/acuity-sacred-texts/SKILL.md) · Version 1.0.0 · [Standalone ZIP](dist/sacred-texts.zip)
 
 Search the Sacred Texts archive by meaning or exact wording. Read passages in context, compare traditions and follow citations to the source edition.
 
@@ -116,7 +122,7 @@ For the bundled connection, add this marketplace once. Run `codex plugin add acu
 
 ## Acuity.Institute Discovery
 
-[Skill guide](plugins/acuity-institute-discovery/skills/discovery/SKILL.md) · Version 1.0.0 · [Standalone ZIP](dist/discovery.zip)
+[Skill guide](skills/discovery/SKILL.md) · Version 1.0.0 · [Standalone ZIP](dist/discovery.zip)
 
 Start with a remembered line, a difficult idea or a tradition you want to explore. Discovery uses the Open Library to find editions and downloads, and Sacred Texts to retrieve and compare passages. The Open Library connection is public. The Sacred Texts connection uses Acuity sign-in.
 
@@ -134,7 +140,7 @@ Use Streamable HTTP. Add `sacred-texts` at `https://texts.acuity.institute/mcp` 
 
 ## LumenNous
 
-[Skill guide](plugins/acuity-lumennous/skills/lumennous/SKILL.md) · Version 0.1.1 · [Standalone ZIP](dist/lumennous.zip)
+[Skill guide](skills/lumennous/SKILL.md) · Version 0.1.1 · [Standalone ZIP](dist/lumennous.zip)
 
 LumenNous offers quiet conversation and a way to explore contemplative ideas in your own language. Try asking a question or telling it how you would like to be accompanied.
 
@@ -156,7 +162,7 @@ The package works offline for reflection and explanation. Daily selections, live
 
 ## LumenHarmony
 
-[Skill guide](plugins/acuity-lumenharmony/skills/lumenharmony/SKILL.md) · Version 0.1.0 · [Standalone ZIP](dist/lumenharmony.zip)
+[Skill guide](skills/lumenharmony/SKILL.md) · Version 0.1.0 · [Standalone ZIP](dist/lumenharmony.zip)
 
 Find a guided meditation, listen to a Prayer of Protection, explore credited LumenHz recordings or build a custom MP3 with MedBuilder.
 
@@ -176,20 +182,20 @@ For the standalone skill, extract the ZIP into your assistant’s skills directo
 npx skills add . --skill lumenharmony -a codex
 ```
 
-For manual setup, add `lumenharmony` as a Streamable HTTP server at `https://lumenharmony-production.up.railway.app/mcp`. Complete browser sign-in and ask your assistant to call `get_medbuilder_options` to verify the connection. See the [connection guide](plugins/acuity-lumenharmony/skills/lumenharmony/references/setup-fallback.md) for public catalogue access and alternative setup.
+For manual setup, add `lumenharmony` as a Streamable HTTP server at `https://lumenharmony-production.up.railway.app/mcp`. Complete browser sign-in and ask your assistant to call `get_medbuilder_options` to verify the connection. See the [connection guide](skills/lumenharmony/references/setup-fallback.md) for public catalogue access and alternative setup.
 
 ## myAeon
 
-[Skill guide](plugins/acuity-myaeon/skills/myaeon/SKILL.md) · Version 0.1.0 · [Standalone ZIP](dist/myaeon.zip)
+[Skill guide](skills/myaeon/SKILL.md) · Version 0.1.0 · [Standalone ZIP](dist/myaeon.zip)
 
 Explore sky positions, compare astrological traditions and work through a reflective chart reading. The package includes the reference guides, workflows and CLI helper.
 
 From the marketplace folder, run `npx skills add . --skill myaeon -a codex` for the standalone skill. With the marketplace already added, run `codex plugin add acuity-myaeon@acuity-skills` or use `/plugin install acuity-myaeon@acuity-skills` in Claude Code.
 
-Live sky and chart calculations use the myAeon service. See the [connection guide](plugins/acuity-myaeon/skills/myaeon/references/api-and-handoff.md) for MCP and CLI setup.
+Live sky and chart calculations use the myAeon service. See the [connection guide](skills/myaeon/references/api-and-handoff.md) for MCP and CLI setup.
 
 ## Adding another skill
 
-Keep each plugin self-contained under `plugins/<plugin-name>/`. Place the skill in `skills/<skill-name>/SKILL.md` inside that plugin and keep its references alongside it. Register the plugin in both the [Codex catalogue](.agents/plugins/marketplace.json) and the [Claude Code catalogue](.claude-plugin/marketplace.json). Add a row to the collection above and verify discovery with `npx skills add . --list`.
+Put each standalone skill and its supporting files under `skills/<skill-name>/`. If it also ships as a plugin, keep a matching copy in that plugin’s `skills/` directory so the plugin installs independently. Put client-specific manifests under `plugins/<plugin-name>/` and register them in the [Codex catalogue](.agents/plugins/marketplace.json) and [Claude Code catalogue](.claude-plugin/marketplace.json) as applicable. When a skill changes, update its plugin copy and any standalone ZIP, then verify discovery with `npx skills add . --list`.
 
 Keep credentials, private publishing tools and editorial records outside this collection.
