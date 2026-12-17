@@ -8,37 +8,37 @@
       "name": "acuity-library-librarian",
       "source": "./plugins/acuity-library-librarian",
       "description": "Find books, compare translations and study attributed passages in the free Acuity Open Library.",
-      "version": "0.2.1"
+      "version": "0.3.0"
     },
     {
       "name": "acuity-lumennous",
       "source": "./plugins/acuity-lumennous",
       "description": "Explore LumenNous contemplative teachings, prayer, meditation and Embodied Coherence with a quiet companion.",
-      "version": "0.1.1"
+      "version": "0.2.0"
     },
     {
       "name": "acuity-lumenharmony",
       "source": "./plugins/acuity-lumenharmony",
       "description": "Find guided meditations, Prayers of Protection and LumenHz recordings, or build a custom meditation MP3 with MedBuilder.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "acuity-sacred-texts",
       "source": "./plugins/acuity-sacred-texts",
       "description": "Source-grounded sacred-text research through Acuity Institute: discover, read, compare and cite texts across the wisdom traditions. Connect with your Acuity account.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "name": "acuity-institute-discovery",
       "source": "./plugins/acuity-institute-discovery",
       "description": "Explore the Acuity Open Library and Sacred Texts archive, trace quotations, compare editions and build guided reading pathways.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "name": "acuity-myaeon",
       "source": "./plugins/acuity-myaeon",
       "description": "Explore sky positions, chart placements and astrological traditions with myAeon.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ],
   "metadata": {

@@ -1,7 +1,7 @@
 {
   "name": "acuity-library-librarian",
   "description": "Find books, compare translations and study attributed passages in the free Acuity Open Library.",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Acuity Institute",
     "url": "https://acuity.institute/"
@@ -16,13 +16,13 @@
     "category": "Education & Research",
     "defaultPrompt": [
       "Find foundational texts on Hermetic philosophy in the Acuity Library.",
-      "Build a reading pathway through Christian mysticism.",
+      "Find a book with a visual overview and help me read the first passage.",
       "Find a PDF or EPUB edition of the Tao Te Ching and help me study it."
     ],
     "developerName": "Ethan James Farrell",
     "displayName": "Acuity Library Librarian",
     "longDescription": "Explore the Acuity Open Library, an independent public reading room for sacred texts, philosophy, esoteric traditions and research presentations. Discover relevant editions, build reading pathways, inspect bibliographic provenance and find catalogue-listed download links. Ask about accessible source documents when retrieval is supported, or upload a selected edition for discussion. The librarian distinguishes catalogue descriptions from direct textual evidence and discloses access and rights limitations.",
-    "shortDescription": "Discover pathways to wisdom",
+    "shortDescription": "Find editions and read with a librarian",
     "websiteURL": "https://acuity.institute/library/"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "acuity-library-librarian",
   "description": "Find books, compare translations and study attributed passages in the free Acuity Open Library.",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Acuity Institute",
     "url": "https://acuity.institute/"

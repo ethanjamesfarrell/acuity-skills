@@ -1,7 +1,7 @@
 {
   "name": "acuity-lumennous",
   "description": "Explore LumenNous contemplative teachings, prayer, meditation and Embodied Coherence with a quiet companion.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "author": {
     "name": "Acuity Institute",
     "url": "https://acuity.institute/"
@@ -16,11 +16,11 @@
     "defaultPrompt": [
       "What does LumenNous mean by union without erasure?",
       "Help me reflect on a decision without telling me what to do.",
-      "Explain the five stages of Embodied Coherence."
+      "Help me set up a short weekly contemplative practice."
     ],
     "developerName": "Ethan James Farrell",
     "displayName": "LumenNous",
-    "longDescription": "Reflect in your own language, from secular to devotional. Explore inner knowing, discernment, belonging and service. A connected LumenNous server enables daily selections, reviewed sessions and safety checks for personal compositions.",
+    "longDescription": "Explore a teaching in your own words or find a quiet way to practise it. Connected sessions support daily prayers, guided practice and personal compositions. Where available, opt into a reminder or a recurring practice suggestion.",
     "shortDescription": "A companion for contemplative practice",
     "websiteURL": "https://lumennous.acuity.institute/"
   }

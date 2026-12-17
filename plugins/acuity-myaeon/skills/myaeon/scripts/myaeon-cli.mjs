@@ -46,9 +46,12 @@ async function request(baseUrl, apiKey, path, { method = 'GET', body } = {}) {
   try {
     data = JSON.parse(text);
   } catch {
-    data = { raw: text };
+    throw new Error(`myAeon returned HTTP ${res.status} without JSON. Check the agent service or open the myAeon app.`);
   }
-  if (!res.ok) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error('Unexpected myAeon response. Check the configured agent service.');
+  }
+  if (!res.ok || data.error || data.ok === false) {
     console.error(JSON.stringify({ status: res.status, ...data }, null, 2));
     process.exit(1);
   }
@@ -70,7 +73,7 @@ async function main() {
       '  sky [--date YYYY-MM-DD] [--at ISO] [--planet id]',
       '  locations --q "City"                     Search birthplace coordinates & timezone',
       '  chart --file payload.json | --json "{}"  Calculate stateless natal/transit chart',
-      '  brief [--kind today|full|natal-profile|planet-insight|conversation|theory] [--frame myaeon|comparative|valens|1856|heindel|vedra|leo|parashara|lilly] [--date YYYY-MM-DD] [--depth standard|deep] [--planet id] [--focus connection|work|rest|inner] [--capacity low|steady|full] [--birth-date YYYY-MM-DD] [--file profile.json]',
+      '  brief [--kind today|full|natal-profile|planet-insight|conversation|theory] [--frame myaeon|comparative|valens|1856|heindel|vedra|leo|parashara|lilly] [--date YYYY-MM-DD] [--depth standard|deep] [--planet id] [--focus connection|work|rest|inner] [--capacity low|steady|full] [--birth-date YYYY-MM-DD] [--file request.json]',
       '  handoff --file handoff.json | --json "{}"',
     ].join('\n'));
     return;

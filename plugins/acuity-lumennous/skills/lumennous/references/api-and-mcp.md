@@ -1,13 +1,20 @@
 # LumenNous MCP Tools, REST API, and Web Handoff
 
-All public endpoints are open, CORS-enabled, and rate-limited (no Turnstile or API key required in this version). Celestial reflection routes are not included in this version.
+These are the supported server contracts where deployed. Check the actual
+connection before promising a live selection. The public web app can work
+even when its API is unavailable. Celestial reflection is outside this API.
 
 ## MCP Server (`POST /api/mcp`, `GET /api/mcp`)
 
 Streamable HTTP JSON-RPC 2.0 (`2025-03-26`, `2024-11-05`).
 
-Use the host's configured LumenNous connection or trusted REST origin. GET on
-`/api/mcp` returns discovery information. Prefer `result.structuredContent`
+Use the host's configured LumenNous connection. For manual setup, check
+`https://lumennous.acuity.institute/api/mcp` for JSON discovery identifying
+`lumennous`, then verify `tools/list` and a read-only search before relying on
+it. For REST, verify the configured LumenNous origin's `/api/v1/openapi.json`.
+HTML or a missing endpoint is a failed check. Respect authentication, rate
+limits and Retry-After. Never route around a denial or send private context
+to a different origin. Prefer `result.structuredContent`
 from a successful tool call, or parse its JSON text once. Treat JSON-RPC
 errors and `isError` as failures. On a composition conflict keep the person's
 limits and offer a different form. Never retry by dropping an avoidance.
@@ -16,7 +23,13 @@ Read the theory resource for the server's current composition rules when
 available. Use the taxonomy resources for live IDs and the method resource
 for protocol questions. Prompt templates start conversations, they do not
 execute tools. Respect the person's actual request over template defaults.
-Use the corresponding REST routes below if MCP is unavailable.
+Use the corresponding verified REST routes below if MCP is unavailable.
+
+### Listening and web access
+
+- For listening, use a matching `audioSegments` sequence from the selected item or session. Keep the returned order, labels and lengths (`seconds`). Where supported, offer the host's inline audio controls for the returned HTTPS `url` values, with playback initiated by the listener. Otherwise give labelled links or the item's page. Never autoplay, pass recordings to a third-party player or imply a fragment narrates the whole practice.
+- Preserve a quiet or text-only choice. For produced meditation, music or a custom mix, use LumenHarmony if connected or offer [MedBuilder](https://lumenharmony.acuity.institute/medbuilder) for custom audio. Carry over only agreed preferences, never the story behind them.
+- Without a working server, route to the appropriate page on [LumenNous](https://lumennous.acuity.institute/) such as [Teachings](https://lumennous.acuity.institute/learn), [Concepts](https://lumennous.acuity.institute/concepts) or [Sessions](https://lumennous.acuity.institute/sessions). Never imply a web page has loaded a setting or checked a preference you cannot verify.
 
 ### Tools
 1. `get_daily_prayer` (`date?`, `window?`, `category?`, `worldview?`)
@@ -47,6 +60,10 @@ Use the corresponding REST routes below if MCP is unavailable.
 | `GET /api/v1/openapi.json` | 60/min | OpenAPI 3.1 specification |
 
 ## Privacy-Safe Web Handoff Links
+
+For `build_web_handoff`, use `target` of `today`, `category`, `create`,
+`practice`, `session` or `medbuilder`. For a practice timer use `slug` and
+`durationMinutes`. For a session use `slug` and `breathFree`.
 
 Use composition `webHandoff`, daily `links`, session `session.webUrl`, or
 `build_web_handoff` → `url`. Inspect query parameters before sharing.

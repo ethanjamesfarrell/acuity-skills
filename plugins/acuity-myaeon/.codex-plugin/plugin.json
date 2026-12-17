@@ -1,7 +1,7 @@
 {
   "name": "acuity-myaeon",
   "description": "Explore sky positions, chart placements and astrological traditions with myAeon.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Acuity Institute",
     "url": "https://acuity.institute/"
@@ -16,6 +16,12 @@
       "Interactive"
     ],
     "shortDescription": "Explore the sky and reflective astrology",
-    "longDescription": "Explore sky positions, chart placements and astrological traditions with myAeon."
+    "longDescription": "Explore a placement with Zeus, compare astrological traditions or receive a reflective reading from Aeon. Live calculations need a connected myAeon service. Where supported, choose an optional daily or weekly routine.",
+    "websiteURL": "https://myaeon.acuity.institute/app",
+    "defaultPrompt": [
+      "Show me how to explore the sky without sharing birth details.",
+      "How do whole-sign and Placidus houses change a reading?",
+      "Could I have a brief morning sky reflection on weekdays?"
+    ]
   }
 }

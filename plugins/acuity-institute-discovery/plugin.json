@@ -22,7 +22,7 @@
         "displayName": "Acuity.Institute Discovery",
         "logo": "./assets/library.png",
         "longDescription": "Begin with a question, a remembered line or a tradition. Find public editions and downloads in the Acuity Open Library. Connect an Acuity account for Sacred Texts research. Follow citations into context, compare translations and build a reading plan around the time you have.",
-        "shortDescription": "Creating pathways to wisdom",
+        "shortDescription": "Trace a question across two collections",
         "websiteURL": "https://acuity.institute/"
       },
       "publication": {
@@ -53,5 +53,5 @@
     "reading"
   ],
   "name": "acuity-institute-discovery",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

@@ -1,6 +1,6 @@
 # Catalogue field guide and retrieval
 
-Use `get_library_stats` for the current release and verified record count. For direct public fallback, resolve `https://assets.acuity.institute/library/catalogues/public-latest.json` to its immutable `catalogueUrl`. The public catalogue uses a root `books` array.
+Use `get_library_stats` for the verified record count and freshness. Read the release from passage metadata or the manifest. For direct public fallback, resolve `https://assets.acuity.institute/library/catalogues/public-latest.json` to its immutable `catalogueUrl`. The public catalogue uses a root `books` array.
 
 ## Schema (optional fields may be absent)
 
@@ -17,7 +17,3 @@ Normalize case, Unicode and accents for matching, retain original display spelli
 ## Source-reading workflow
 
 For full-document analysis, resolve a stable record ID, select a public asset and verify rights and retrievability. Prefer Markdown for text; PDF can support page citations; EPUB may require supported extraction. A public file link is not evidence that the file was read. Never send a user to an invented asset URL. In a host with file access, limit retrieval to the specific chosen asset and work in sections rather than dumping complete long texts into context. Preserve edition identification throughout follow-up turns. If only metadata is retrieved, label it as such. Offer upload of the selected file when retrieval is unavailable. Never infer page locations from approximate text matches.
-
-## Example fixture for testing (catalogue-listed, not confirmed downloadable in the development chat)
-
-`tao-te-ching-legge`: Tao Te Ching, Laozi, James Legge translation; English, Sacred Texts / Daoist. The metadata identifies Project Gutenberg #216 and US public-domain status with jurisdiction caveat. Formats listed: PDF, EPUB, Markdown. Verify URLs against the manifest before giving a download link. This is an example, not an embedded copy of the collection.

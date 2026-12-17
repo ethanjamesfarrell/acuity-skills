@@ -1,7 +1,7 @@
 {
   "name": "acuity-lumenharmony",
   "description": "Find guided meditations, Prayers of Protection and LumenHz recordings, or build a custom meditation MP3 with MedBuilder.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Acuity Institute",
     "url": "https://acuity.institute/"
@@ -15,13 +15,13 @@
     ],
     "category": "Education & Research",
     "defaultPrompt": [
-      "Find a short secular meditation for the evening.",
+      "Find a short secular meditation and let me listen here if possible.",
       "Find a Prayer of Protection for my family.",
       "Help me build a ten-minute meditation with silence and no music."
     ],
     "developerName": "Ethan James Farrell",
     "displayName": "LumenHarmony",
-    "longDescription": "Choose a recorded practice by theme, duration and language. Explore credited sound selections in LumenHz or use MedBuilder to combine recorded guidance, silence and optional music in a personal MP3.",
+    "longDescription": "Select a recorded meditation or prayer by theme, language and length. Listen in supported chats or open the player. Compare credited LumenHz recordings or mix recorded guidance, silence and optional music with MedBuilder.",
     "shortDescription": "Guided meditation, prayer and sound",
     "websiteURL": "https://lumenharmony.acuity.institute/"
   }

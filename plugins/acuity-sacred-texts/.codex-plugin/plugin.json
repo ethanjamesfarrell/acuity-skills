@@ -13,13 +13,13 @@
     "category": "Education & Research",
     "defaultPrompt": [
       "Explore the meaning of inner stillness across three wisdom traditions, with primary sources.",
-      "Find and explain a passage from the Corpus Hermeticum, with its source.",
+      "Help me tell the writer’s words from the translator’s notes in a Hermetic text.",
       "Guide me through a source-grounded study of the nature of wisdom."
     ],
     "developerName": "Ethan James Farrell",
     "displayName": "Acuity Sacred Texts",
     "longDescription": "Explore the wisdom traditions through a source-linked research library from Acuity Institute. Find passages by meaning or exact wording, read them in context, compare traditions, discover parallels and follow guided study routes. The Acuity method separates original text, historical context and interpretation. Connect a free Acuity member account through browser authorization to use the remote library.",
-    "shortDescription": "Pathways to wisdom",
+    "shortDescription": "Read sacred texts in context",
     "websiteURL": "https://acuity.institute"
   },
   "keywords": [
@@ -34,5 +34,5 @@
   "mcpServers": "./.mcp.json",
   "name": "acuity-sacred-texts",
   "skills": "./skills",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

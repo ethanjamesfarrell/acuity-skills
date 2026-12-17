@@ -4,7 +4,7 @@
 
 <h1 align="center">Acuity.Institute Skills</h1>
 
-<p align="center"><em>Creating pathways to wisdom</em></p>
+<p align="center"><em>Create pathways to wisdom</em></p>
 <p align="center">
   <a href="https://acuity.institute/">Acuity.Institute</a> ·
   <a href="https://acuity.institute/library/">Open Library</a> ·
@@ -51,7 +51,7 @@ For a local checkout, use `.` in place of `ethanjamesfarrell/acuity-skills`. For
 
 ## Library Librarian
 
-[Skill guide](skills/library-librarian/SKILL.md) · Version 0.2.1 · [Library MCP setup](https://acuity.institute/library/mcp/)
+[Skill guide](skills/library-librarian/SKILL.md) · Version 0.3.0 · [Standalone ZIP](dist/library-librarian.zip) · [Library MCP setup](https://acuity.institute/library/mcp/)
 
 The Librarian helps you move from a question to a source you can read for yourself. Try asking about a tradition or a specific text.
 
@@ -108,7 +108,7 @@ Start a new conversation and ask the assistant to call `get_library_stats`, then
 
 ## Acuity Sacred Texts
 
-[Skill guide](skills/acuity-sacred-texts/SKILL.md) · Version 1.0.0 · [Standalone ZIP](dist/sacred-texts.zip)
+[Skill guide](skills/acuity-sacred-texts/SKILL.md) · Version 1.1.0 · [Standalone ZIP](dist/sacred-texts.zip)
 
 Search the Sacred Texts archive by meaning or exact wording. Read passages in context, compare traditions and follow citations to the source edition.
 
@@ -122,7 +122,7 @@ For the bundled connection, add this marketplace once. Run `codex plugin add acu
 
 ## Acuity.Institute Discovery
 
-[Skill guide](skills/discovery/SKILL.md) · Version 1.0.0 · [Standalone ZIP](dist/discovery.zip)
+[Skill guide](skills/discovery/SKILL.md) · Version 1.1.0 · [Standalone ZIP](dist/discovery.zip)
 
 Start with a remembered line, a difficult idea or a tradition you want to explore. Discovery uses the Open Library to find editions and downloads, and Sacred Texts to retrieve and compare passages. The Open Library connection is public. The Sacred Texts connection uses Acuity sign-in.
 
@@ -140,7 +140,7 @@ Use Streamable HTTP. Add `sacred-texts` at `https://texts.acuity.institute/mcp` 
 
 ## LumenNous
 
-[Skill guide](skills/lumennous/SKILL.md) · Version 0.1.1 · [Standalone ZIP](dist/lumennous.zip)
+[Skill guide](skills/lumennous/SKILL.md) · Version 0.2.0 · [Standalone ZIP](dist/lumennous.zip)
 
 LumenNous offers quiet conversation and a way to explore contemplative ideas in your own language. Try asking a question or telling it how you would like to be accompanied.
 
@@ -158,13 +158,15 @@ npx skills add . --skill lumennous -a codex
 
 For a plugin installation, add this marketplace once using the instructions above. Then run `codex plugin add acuity-lumennous@acuity-skills` in the terminal or `/plugin install acuity-lumennous@acuity-skills` inside Claude Code.
 
+On first setup, assistants with scheduling can offer a morning prayer, a short practice or a weekly insight. Fresh selections depend on access to LumenNous during scheduled runs. A reminder can open [Today](https://lumennous.acuity.institute/today) instead. The assistant checks your preferences and time zone before scheduling anything.
+
 The package works offline for reflection and explanation. Daily selections, live library records, reviewed session retrieval and checks on original compositions require a connected LumenNous server. This release leaves automatic connection disabled. Once deployed, verify that `https://lumennous.acuity.institute/api/mcp` returns LumenNous discovery information before adding it as a Streamable HTTP server named `lumennous`. Test with `search_library` for “Sophia”.
 
 ## LumenHarmony
 
-[Skill guide](skills/lumenharmony/SKILL.md) · Version 0.1.0 · [Standalone ZIP](dist/lumenharmony.zip)
+[Skill guide](skills/lumenharmony/SKILL.md) · Version 0.2.0 · [Standalone ZIP](dist/lumenharmony.zip)
 
-Find a guided meditation, listen to a Prayer of Protection, explore credited LumenHz recordings or build a custom MP3 with MedBuilder.
+Find a guided meditation, listen to a Prayer of Protection, explore credited LumenHz recordings or build a custom MP3 with MedBuilder. Compatible MCP Apps hosts can show a player in chat for first-party audio. Other hosts can link to the recording. LumenHz selections link to the soundboard and the original creator’s video.
 
 > Find a short, secular meditation for winding down this evening.
 
@@ -186,13 +188,15 @@ For manual setup, add `lumenharmony` as a Streamable HTTP server at `https://lum
 
 ## myAeon
 
-[Skill guide](skills/myaeon/SKILL.md) · Version 0.1.0 · [Standalone ZIP](dist/myaeon.zip)
+[Skill guide](skills/myaeon/SKILL.md) · Version 0.2.0 · [Standalone ZIP](dist/myaeon.zip)
 
 Explore sky positions, compare astrological traditions and work through a reflective chart reading. The package includes the reference guides, workflows and CLI helper.
 
 From the marketplace folder, run `npx skills add . --skill myaeon -a codex` for the standalone skill. With the marketplace already added, run `codex plugin add acuity-myaeon@acuity-skills` or use `/plugin install acuity-myaeon@acuity-skills` in Claude Code.
 
-Live sky and chart calculations use the myAeon service. See the [connection guide](skills/myaeon/references/api-and-handoff.md) for MCP and CLI setup.
+At first setup, assistants that support scheduling can offer a daily sky reflection or a weekly reading. Fresh readings need a working connection during the scheduled run. A reminder to open [myAeon](https://myaeon.acuity.institute/app) is another option. Personal details need separate permission for recurring use.
+
+This package leaves automatic connection disabled. Check the myAeon agent service before relying on live calculations. See the [connection guide](skills/myaeon/references/api-and-handoff.md) for MCP and CLI setup.
 
 ## Adding another skill
 
