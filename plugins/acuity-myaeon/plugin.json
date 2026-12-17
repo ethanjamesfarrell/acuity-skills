@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "acuity-myaeon",
+  "description": "Explore sky positions, chart placements and astrological traditions with myAeon.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Acuity Institute",
+    "url": "https://acuity.institute/"
+  },
+  "homepage": "https://myaeon.acuity.institute/",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "myAeon",
+        "developerName": "Ethan James Farrell",
+        "category": "Education & Research",
+        "capabilities": [
+          "Interactive"
+        ],
+        "shortDescription": "Explore the sky and reflective astrology",
+        "longDescription": "Explore sky positions, chart placements and astrological traditions with myAeon."
+      }
+    }
+  }
+}

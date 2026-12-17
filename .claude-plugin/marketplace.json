@@ -21,6 +21,12 @@
       "source": "./plugins/acuity-lumenharmony",
       "description": "Find guided meditations, Prayers of Protection and LumenHz recordings, or build a custom meditation MP3 with MedBuilder.",
       "version": "0.1.0"
+    },
+    {
+      "name": "acuity-myaeon",
+      "source": "./plugins/acuity-myaeon",
+      "description": "Explore sky positions, chart placements and astrological traditions with myAeon.",
+      "version": "0.1.0"
     }
   ],
   "metadata": {

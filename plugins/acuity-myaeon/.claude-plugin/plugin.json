@@ -1,0 +1,10 @@
+{
+  "name": "acuity-myaeon",
+  "description": "Explore sky positions, chart placements and astrological traditions with myAeon.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Acuity Institute",
+    "url": "https://acuity.institute/"
+  },
+  "homepage": "https://myaeon.acuity.institute/"
+}

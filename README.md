@@ -24,7 +24,7 @@ This marketplace brings the Institute’s work into the AI assistants you alread
 | [Acuity Open Library](https://acuity.institute/library/) | Discover original sources, compare editions and build reading paths | [Library Librarian](#library-librarian) · available now |
 | [LumenNous](https://lumennous.acuity.institute/) | Prayer, meditation, guided practice and sacred listening | [LumenNous](#lumennous) · standalone skill available |
 | [LumenHarmony](https://lumenharmony.acuity.institute/) | Recorded meditation, prayer, LumenHz and custom MP3 sessions | [LumenHarmony](#lumenharmony) · skill and MCP plugin |
-| [myAeon](https://myaeon.acuity.institute/) | Explore the solar system and personal birth charts through reflective astrology | Integration planned |
+| [myAeon](https://myaeon.acuity.institute/) | Explore the solar system and personal birth charts through reflective astrology | [myAeon](#myaeon) · standalone skill available |
 | [Acuity.One](https://acuity.institute/) | Connect research, study and personal knowledge across the Institute’s member tools | Integration planned |
 
 Install the Librarian, LumenNous and LumenHarmony independently. Each has its own skill and reference guides.
@@ -143,6 +143,16 @@ npx skills add . --skill lumenharmony -a codex
 ```
 
 For manual setup, add `lumenharmony` as a Streamable HTTP server at `https://lumenharmony-production.up.railway.app/mcp`. Complete browser sign-in and ask your assistant to call `get_medbuilder_options` to verify the connection. See the [connection guide](plugins/acuity-lumenharmony/skills/lumenharmony/references/setup-fallback.md) for public catalogue access and alternative setup.
+
+## myAeon
+
+[Skill guide](plugins/acuity-myaeon/skills/myaeon/SKILL.md) · Version 0.1.0 · [Standalone ZIP](dist/myaeon.zip)
+
+Explore sky positions, compare astrological traditions and work through a reflective chart reading. The package includes the reference guides, workflows and CLI helper.
+
+From the marketplace folder, run `npx skills add . --skill myaeon -a codex` for the standalone skill. With the marketplace already added, run `codex plugin add acuity-myaeon@acuity-skills` or use `/plugin install acuity-myaeon@acuity-skills` in Claude Code.
+
+Live sky and chart calculations use the myAeon service. See the [connection guide](plugins/acuity-myaeon/skills/myaeon/references/api-and-handoff.md) for MCP and CLI setup.
 
 ## Adding another skill
 
