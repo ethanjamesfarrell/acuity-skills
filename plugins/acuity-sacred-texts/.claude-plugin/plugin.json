@@ -1,0 +1,10 @@
+{
+  "name": "acuity-sacred-texts",
+  "description": "Source-grounded sacred-text research through Acuity Institute: discover, read, compare and cite texts across the wisdom traditions. Connect with your Acuity account.",
+  "version": "1.0.0",
+  "author": {
+    "email": "ethan.james.farrell@icloud.com",
+    "name": "Ethan James Farrell"
+  },
+  "homepage": "https://acuity.institute"
+}

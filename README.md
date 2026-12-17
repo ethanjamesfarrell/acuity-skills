@@ -22,12 +22,14 @@ This marketplace brings the Institute’s work into the AI assistants you alread
 | Institute activity | Focus | Marketplace availability |
 | --- | --- | --- |
 | [Acuity Open Library](https://acuity.institute/library/) | Discover original sources, compare editions and build reading paths | [Library Librarian](#library-librarian) · available now |
+| [Acuity Sacred Texts](#acuity-sacred-texts) | Find and cite primary passages across wisdom traditions | Standalone skill and MCP plugin · Acuity sign-in for retrieval |
+| [Acuity.Institute Discovery](#acuityinstitute-discovery) | Trace quotations, compare sources and plan readings across the Open Library and Sacred Texts | Standalone skill and plugin with both MCP connections |
 | [LumenNous](https://lumennous.acuity.institute/) | Prayer, meditation, guided practice and sacred listening | [LumenNous](#lumennous) · standalone skill available |
 | [LumenHarmony](https://lumenharmony.acuity.institute/) | Recorded meditation, prayer, LumenHz and custom MP3 sessions | [LumenHarmony](#lumenharmony) · skill and MCP plugin |
 | [myAeon](https://myaeon.acuity.institute/) | Explore the solar system and personal birth charts through reflective astrology | [myAeon](#myaeon) · standalone skill available |
 | [Acuity.One](https://acuity.institute/) | Connect research, study and personal knowledge across the Institute’s member tools | Integration planned |
 
-Install the Librarian, LumenNous and LumenHarmony independently. Each has its own skill and reference guides.
+Choose a specialist skill for a single collection or Discovery for research across both text collections. Discovery includes its own source guides.
 
 ## Get started
 
@@ -97,6 +99,38 @@ https://library-mcp.acuity.institute/mcp
 Start a new conversation and ask the assistant to call `get_library_stats`, then find an edition of Epictetus and show a short attributed passage. If a work has no indexed text, the Librarian can still point you to its Library card.
 
 </details>
+
+## Acuity Sacred Texts
+
+[Skill guide](plugins/acuity-sacred-texts/skills/acuity-sacred-texts/SKILL.md) · Version 1.0.0 · [Standalone ZIP](dist/sacred-texts.zip)
+
+Search the Sacred Texts archive by meaning or exact wording. Read passages in context, compare traditions and follow citations to the source edition.
+
+> Find passages about stillness in two wisdom traditions. Give me the source and enough context to understand each one.
+
+### Install Acuity Sacred Texts
+
+Install the skill with `npx skills add . --skill acuity-sacred-texts -a codex` or extract the ZIP into your assistant’s skills directory, keeping the `acuity-sacred-texts` folder intact.
+
+For the bundled connection, add this marketplace once. Run `codex plugin add acuity-sacred-texts@acuity-skills` in the terminal or `/plugin install acuity-sacred-texts@acuity-skills` in Claude Code. Sign in with Acuity.Auth when prompted. Ask your assistant to call `list_traditions` to verify the connection.
+
+## Acuity.Institute Discovery
+
+[Skill guide](plugins/acuity-institute-discovery/skills/discovery/SKILL.md) · Version 1.0.0 · [Standalone ZIP](dist/discovery.zip)
+
+Start with a remembered line, a difficult idea or a tradition you want to explore. Discovery uses the Open Library to find editions and downloads, and Sacred Texts to retrieve and compare passages. The Open Library connection is public. The Sacred Texts connection uses Acuity sign-in.
+
+> Build a seven-day reading pathway on attention. Give me ten minutes of source reading and one question each day.
+
+### Install Discovery
+
+Install the skill with `npx skills add . --skill discovery -a codex` or extract the ZIP into your assistant’s skills directory, keeping the `discovery` folder intact.
+
+For both bundled connections, add this marketplace once. Run `codex plugin add acuity-institute-discovery@acuity-skills` in the terminal or `/plugin install acuity-institute-discovery@acuity-skills` in Claude Code. Ask your assistant to check `get_library_stats` and, after Acuity sign-in, `list_traditions`.
+
+### Connect the text collections manually
+
+Use Streamable HTTP. Add `sacred-texts` at `https://texts.acuity.institute/mcp` and complete browser sign-in. For Discovery, also add the public `acuity-library` connection described in [Library Librarian](#library-librarian). If your client needs help with Sacred Texts authorization, see the [connection guide](https://texts.acuity.institute/setup).
 
 ## LumenNous
 

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "acuity-library": {
+      "type": "http",
+      "url": "https://library-mcp.acuity.institute/mcp"
+    },
+    "sacred-texts": {
+      "type": "http",
+      "url": "https://texts.acuity.institute/mcp"
+    }
+  }
+}

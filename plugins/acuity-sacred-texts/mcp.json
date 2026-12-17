@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "sacred-texts": {
+      "type": "streamable-http",
+      "url": "https://texts.acuity.institute/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": [
+              "openid",
+              "profile",
+              "offline_access"
+            ],
+            "oidcEnabled": true,
+            "oidcScopesSupported": [
+              "openid",
+              "profile",
+              "offline_access"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

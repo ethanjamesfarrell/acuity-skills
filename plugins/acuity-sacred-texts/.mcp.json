@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sacred-texts": {
+      "type": "http",
+      "url": "https://texts.acuity.institute/mcp"
+    }
+  }
+}

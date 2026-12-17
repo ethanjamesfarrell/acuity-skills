@@ -41,6 +41,30 @@
       "category": "Education & Research"
     },
     {
+      "name": "acuity-sacred-texts",
+      "source": {
+        "source": "local",
+        "path": "./plugins/acuity-sacred-texts"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    },
+    {
+      "name": "acuity-institute-discovery",
+      "source": {
+        "source": "local",
+        "path": "./plugins/acuity-institute-discovery"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    },
+    {
       "name": "acuity-myaeon",
       "source": {
         "source": "local",

@@ -1,0 +1,58 @@
+{
+  "author": {
+    "email": "ethan.james.farrell@icloud.com",
+    "name": "Ethan James Farrell"
+  },
+  "description": "Explore the Acuity Open Library and Sacred Texts archive, trace quotations, compare editions and build guided reading pathways.",
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "Combines public Library discovery and authenticated Sacred Texts research with guided study and edition-aware citations."
+      },
+      "review": {
+        "prompts": [
+          "Find beginner-friendly books on Stoicism held in the Acuity Library.",
+          "Compare available editions of a sacred text, including translator and provenance.",
+          "Find the Tao Te Ching and show its catalogue-listed PDF and EPUB links.",
+          "Help me read chapter 1 of the James Legge edition using an accessible source or my uploaded file.",
+          "Find presentations on Hermeticism, and distinguish them from primary texts.",
+          "Is a nonexistent invented book held by the Acuity Library? Do not guess.",
+          "Trace a passage on attention in Sacred Texts and verify its context.",
+          "Plan three public readings on contemplation without signing in."
+        ]
+      }
+    }
+  },
+  "homepage": "https://acuity.institute/",
+  "interface": {
+    "capabilities": [
+      "Interactive"
+    ],
+    "category": "Education & Research",
+    "composerIcon": "./assets/library.png",
+    "defaultPrompt": [
+      "Show me where to begin with Acuity.Institute Discovery.",
+      "Find a public edition of the Tao Te Ching and compare its opening with a Sacred Texts translation.",
+      "Build a seven-day reading pathway on stillness with ten minutes a day."
+    ],
+    "developerName": "Ethan James Farrell",
+    "displayName": "Acuity.Institute Discovery",
+    "logo": "./assets/library.png",
+    "longDescription": "Begin with a question, a remembered line or a tradition. Find public editions and downloads in the Acuity Open Library. Connect an Acuity account for Sacred Texts research. Follow citations into context, compare translations and build a reading plan around the time you have.",
+    "shortDescription": "Creating pathways to wisdom",
+    "websiteURL": "https://acuity.institute/"
+  },
+  "keywords": [
+    "library",
+    "sacred texts",
+    "philosophy",
+    "esotericism",
+    "comparative religion",
+    "research",
+    "reading"
+  ],
+  "mcpServers": "./.mcp.json",
+  "name": "acuity-institute-discovery",
+  "skills": "./skills",
+  "version": "1.0.0"
+}
