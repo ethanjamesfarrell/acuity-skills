@@ -188,7 +188,7 @@ For manual setup, add `lumenharmony` as a Streamable HTTP server at `https://lum
 
 ## myAeon
 
-[Skill guide](skills/myaeon/SKILL.md) · Version 0.2.0 · [Standalone ZIP](dist/myaeon.zip)
+[Skill guide](skills/myaeon/SKILL.md) · Version 0.3.0 · [Standalone ZIP](dist/myaeon.zip)
 
 Explore sky positions, compare astrological traditions and work through a reflective chart reading. The package includes the reference guides, workflows and CLI helper.
 
@@ -196,7 +196,7 @@ From the marketplace folder, run `npx skills add . --skill myaeon -a codex` for 
 
 At first setup, assistants that support scheduling can offer a daily sky reflection or a weekly reading. Fresh readings need a working connection during the scheduled run. A reminder to open [myAeon](https://myaeon.acuity.institute/app) is another option. Personal details need separate permission for recurring use.
 
-This package leaves automatic connection disabled. Check the myAeon agent service before relying on live calculations. See the [connection guide](skills/myaeon/references/api-and-handoff.md) for MCP and CLI setup.
+Connects to `https://myaeon.acuity.institute/agent/mcp` with Acuity.Auth OAuth 2.1 (or `acy_` member API keys), including inline MCP Apps wheel snapshots and opt-in audio narration. See the [connection guide](skills/myaeon/references/api-and-handoff.md) for MCP and CLI setup.
 
 ## Adding another skill
 
