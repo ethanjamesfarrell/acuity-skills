@@ -38,7 +38,7 @@
       "name": "acuity-myaeon",
       "source": "./plugins/acuity-myaeon",
       "description": "Explore sky positions, chart placements and astrological traditions with myAeon.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ],
   "metadata": {
