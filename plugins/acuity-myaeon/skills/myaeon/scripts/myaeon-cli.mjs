@@ -3,7 +3,7 @@
  * Zero-dependency CLI helper for myAeon's Turnstile-free /agent/v1/* endpoints.
  * Env:
  *   MYAEON_BASE_URL (default: https://myaeon.acuity.institute)
- *   MYAEON_API_KEY  (Bearer key for authenticated endpoints)
+ *   MYAEON_API_KEY  (or ACUITY_API_KEY: Acuity member acy_ key or Bearer token)
  */
 
 import { readFileSync } from 'node:fs';
@@ -46,12 +46,9 @@ async function request(baseUrl, apiKey, path, { method = 'GET', body } = {}) {
   try {
     data = JSON.parse(text);
   } catch {
-    throw new Error(`myAeon returned HTTP ${res.status} without JSON. Check the agent service or open the myAeon app.`);
+    data = { raw: text };
   }
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    throw new Error('Unexpected myAeon response. Check the configured agent service.');
-  }
-  if (!res.ok || data.error || data.ok === false) {
+  if (!res.ok) {
     console.error(JSON.stringify({ status: res.status, ...data }, null, 2));
     process.exit(1);
   }
@@ -61,7 +58,7 @@ async function request(baseUrl, apiKey, path, { method = 'GET', body } = {}) {
 async function main() {
   const { command, flags } = parseArgs(process.argv.slice(2));
   const baseUrl = (flags['base-url'] || process.env.MYAEON_BASE_URL || 'https://myaeon.acuity.institute').trim().replace(/\/+$/, '');
-  const apiKey = (flags['api-key'] || process.env.MYAEON_API_KEY || '').trim();
+  const apiKey = (flags['api-key'] || process.env.MYAEON_API_KEY || process.env.ACUITY_API_KEY || '').trim();
 
   if (command === 'help' || flags.help) {
     console.log([
@@ -73,7 +70,7 @@ async function main() {
       '  sky [--date YYYY-MM-DD] [--at ISO] [--planet id]',
       '  locations --q "City"                     Search birthplace coordinates & timezone',
       '  chart --file payload.json | --json "{}"  Calculate stateless natal/transit chart',
-      '  brief [--kind today|full|natal-profile|planet-insight|conversation|theory] [--frame myaeon|comparative|valens|1856|heindel|vedra|leo|parashara|lilly] [--date YYYY-MM-DD] [--depth standard|deep] [--planet id] [--focus connection|work|rest|inner] [--capacity low|steady|full] [--birth-date YYYY-MM-DD] [--file request.json]',
+      '  brief [--kind today|full|natal-profile|planet-insight|conversation|theory] [--frame myaeon|comparative|valens|1856|heindel|vedra|leo|parashara|lilly] [--date YYYY-MM-DD] [--depth standard|deep] [--planet id] [--focus connection|work|rest|inner] [--capacity low|steady|full] [--birth-date YYYY-MM-DD] [--file profile.json]',
       '  handoff --file handoff.json | --json "{}"',
     ].join('\n'));
     return;
