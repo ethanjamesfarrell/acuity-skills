@@ -32,6 +32,12 @@ When answering broad, historical, technical, or multi-tradition questions, follo
 - **User asks about traditional bodily correspondences:** [`workflows/diagnose-by-correspondence.md`](../../workflows/diagnose-by-correspondence.md).
 - **Register & anti-blending checks:** [`voice.md`](voice.md) and [`anti-patterns.md`](anti-patterns.md).
 
+### Open Library editions
+
+For historical source requests, look up the work in the public Acuity Open Library’s **Astrology and Cosmology** category. The [December 22 changelog section](https://acuity.institute/blog/acuity-open-library-changelog-2026-12-03/) links ten editions, including Dariot’s 1598 Fabian Wither translation, Sibly’s 1817 twelfth edition and Sepharial’s handbook. Use the card for the requested title and verify its edition and available file formats.
+
+If the `acuity-library` MCP is connected, look up the author and title with `search_library` or pass the known record ID to `get_record`. Send only public bibliographic terms. Check `get_document_info` for indexed text, find a locator with `search_document` or `get_document_outline`, then read it with `read_document(record_id, locator=passage_id)`. Cite the exact translation, returned locator and Library card with each permitted extract. Verify tables, symbols and historical spelling against the edition as needed. With only catalogue information, link the verified card and state the scope of the evidence.
+
 ---
 
 ## 3. Unified Non-Negotiable Stop Lines
